@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DOAME SHOOP | مرآة مكياج احترافية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f9f0e6 100%);
+            color: #2c241a;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c241a 0%, #1e1912 100%);
+            padding: 20px 20px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .logo span {
+            font-size: 14px;
+            display: block;
+            color: rgba(255,255,240,0.8);
+            font-weight: 400;
+            margin-top: 6px;
+        }
+
+        .badge {
+            background: rgba(255,215,0,0.2);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            position: relative;
+            background: #faf5ed;
+        }
+
+        .slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+
+        .prev { left: 12px; }
+        .next { right: 12px; }
+
+        .content {
+            padding: 24px 20px 32px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #1e1912;
+        }
+
+        .product-sub {
+            color: #7a6a5a;
+            font-size: 14px;
+            margin-bottom: 16px;
+            border-right: 3px solid #FFB347;
+            padding-right: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: #fef3e2;
+            padding: 12px 16px;
+            border-radius: 30px;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #c47a2e;
+        }
+
+        .old-price {
+            font-size: 18px;
+            text-decoration: line-through;
+            color: #9b8a7a;
+        }
+
+        .free-ship {
+            background: #e9f7e1;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2b6e2f;
+        }
+
+        .options-section {
+            margin: 24px 0;
+        }
+
+        .option-group {
+            margin-bottom: 24px;
+        }
+
+        .option-label {
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+            font-size: 16px;
+        }
+
+        .option-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .opt-btn {
+            background: #f5ede5;
+            border: 1px solid #e2d5ca;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .opt-btn.active {
+            background: #2c241a;
+            color: white;
+            border-color: #2c241a;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2d5ca;
+            border-radius: 28px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #FFB347;
+            box-shadow: 0 0 0 3px rgba(255,180,71,0.2);
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.97);
+            background: #1da155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: #aa9b8c;
+            border-top: 1px solid #f0e8e0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .content {
+                padding: 20px 16px 28px;
+            }
+            .current-price {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">✨ DOAME SHOOP ✨<span>مرآة مكياج احترافية LED</span></div>
+        <div class="badge">🔥 عرض خاص 🔥</div>
+    </div>
+
+    <div class="slider-container">
+        <button class="slider-btn prev" id="prevSlide">❮</button>
+        <button class="slider-btn next" id="nextSlide">❯</button>
+        <div class="slider" id="slider">
+            <div class="slide"><img src="IMG_7268.jpeg" alt="HD SILVER MIRROR"></div>
+            <div class="slide"><img src="IMG_7269.jpeg" alt="Take you to see the world"></div>
+            <div class="slide"><img src="IMG_7264.jpeg" alt="Magnifying Mirror 1X 2X 3X"></div>
+            <div class="slide"><img src="IMG_7266.jpeg" alt="Detail design 90° 180°"></div>
+            <div class="slide"><img src="IMG_7267.jpeg" alt="USB charging"></div>
+            <div class="slide"><img src="IMG_7265.jpeg" alt="52 high color rendering lamp beads"></div>
+            <div class="slide"><img src="IMG_7271.jpeg" alt="Dimensions details"></div>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1 class="product-title">🪞 مرآة مكياج LED احترافية</h1>
+        <div class="product-sub">مكبرة + إضاءة USB قابلة للشحن | تصميم فاخر</div>
+
+        <div class="price">
+            <span class="current-price">199 DH</span>
+            <span class="old-price">250 DH</span>
+            <span class="free-ship">🚚 توصيل مجاني</span>
+        </div>
+
+        <div class="options-section">
+            <div class="option-group">
+                <div class="option-label">🔍 قوة التكبير:</div>
+                <div class="option-buttons" id="magnificationGroup">
+                    <button data-mag="1X" class="opt-btn active">1X</button>
+                    <button data-mag="2X" class="opt-btn">2X</button>
+                    <button data-mag="3X" class="opt-btn">3X</button>
+                </div>
+            </div>
+            <div class="option-group">
+                <div class="option-label">🎨 اللون:</div>
+                <div class="option-buttons" id="colorGroup">
+                    <button data-color="فضي" class="opt-btn active">⚪ فضي</button>
+                    <button data-color="ذهبي" class="opt-btn">🟡 ذهبي</button>
+                </div>
+            </div>
+        </div>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label>👤 الاسم الكامل</label>
+                <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+            </div>
+            <div class="form-group">
+                <label>📞 رقم الهاتف</label>
+                <input type="tel" id="phone" placeholder="مثال: 0715528097" required>
+            </div>
+            <div class="form-group">
+                <label>🏙️ المدينة</label>
+                <input type="text" id="city" placeholder="الدار البيضاء / الرباط / ..." required>
+            </div>
+            <div class="form-group">
+                <label>📍 العنوان الكامل</label>
+                <textarea rows="2" id="address" placeholder="العنوان مع رقم البيت / الحي" required></textarea>
+            </div>
+            <button type="button" class="whatsapp-btn" id="sendWhatsappBtn">
+                💬 إرسال الطلب عبر واتساب
+            </button>
+        </form>
+    </div>
+    <footer>
+        DOAME SHOOP — مرآة احترافية LED 🪞 توصيل سريع لجميع المدن
+    </footer>
+</div>
+
+<script>
+    const slider = document.getElementById('slider');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    prevBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: -slider.clientWidth, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' });
+    });
+
+    const magBtns = document.querySelectorAll('#magnificationGroup .opt-btn');
+    const colorBtns = document.querySelectorAll('#colorGroup .opt-btn');
+    let selectedMag = '1X';
+    let selectedColor = 'فضي';
+
+    magBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            magBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedMag = btn.getAttribute('data-mag');
+        });
+    });
+
+    colorBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            colorBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedColor = btn.getAttribute('data-color');
+        });
+    });
+
+    const sendBtn = document.getElementById('sendWhatsappBtn');
+    const phoneNumber = '212715528097';
+
+    function formatPhoneNumber(phone) {
+        let cleaned = phone.replace(/\D/g, '');
+        if (cleaned.startsWith('0')) {
+            cleaned = '212' + cleaned.substring(1);
+        }
+        if (!cleaned.startsWith('212')) {
+            cleaned = '212' + cleaned;
+        }
+        return cleaned;
+    }
+
+    sendBtn.addEventListener('click', () => {
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const address = document.getElementById('address').value.trim();
+
+        if (!name || !phone || !city || !address) {
+            alert('الرجاء تعبئة جميع الحقول (الاسم، الهاتف، المدينة، العنوان)');
+            return;
+        }
+
+        const message = `🛍️ *طلب جديد من DOAME SHOOP* 🛍️%0A%0A👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A🏙️ *المدينة:* ${city}%0A📍 *العنوان:* ${address}%0A🔍 *التكبير:* ${selectedMag}%0A🎨 *اللون:* ${selectedColor}%0A💰 *السعر:* 199 DH (توصيل مجاني)%0A🪞 *المنتج:* مرآة LED احترافية%0A%0A✅ يرجى تأكيد الطلب`;
+
+        const formattedPhone = formatPhoneNumber(phoneNumber);
+        const whatsappUrl = `https://wa.me/${formattedPhone}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+    });
+</script>
+</body>
+</html>
